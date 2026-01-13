@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Cena Fradiavolo | 19€</title>
+    <meta name="description" content="Menu cena Fradiavolo: pizza + fritto + bevanda + tiramisù a soli 19€. Valido dal lunedì al giovedì.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fra-red': '#C8102E',
+                        'fra-yellow': '#FFD700',
+                        'fra-cream': '#FFF8E7',
+                        'fra-black': '#1a1a1a',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #FFF8E7; }
+        .font-bebas { font-family: 'Bebas Neue', sans-serif; }
+        .menu-item { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .menu-item:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .marquee-container { overflow: hidden; white-space: nowrap; }
+        .marquee-content { display: inline-block; animation: marquee 20s linear infinite; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        /* Modal Styles */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; overflow-y: auto; }
+        .modal-overlay.active { display: flex; justify-content: center; align-items: flex-start; padding: 20px; }
+        .modal-content { background: #FFF8E7; border-radius: 16px; max-width: 900px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; margin: auto; }
+        .modal-header { background: linear-gradient(135deg, #C8102E 0%, #9a1830 100%); color: white; padding: 24px 20px; text-align: center; border-radius: 16px 16px 0 0; position: sticky; top: 0; z-index: 10; }
+        .modal-close { position: absolute; top: 12px; right: 12px; background: #1a1a1a; color: white; border: 2px solid white; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+        .modal-close:hover { background: white; color: #1a1a1a; }
+        .modal-body { padding: 20px; }
+        .allergen-section { background: white; border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .allergen-section h3 { color: #C8102E; font-size: 1rem; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 2px solid #C8102E; }
+        .allergen-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        @media (min-width: 640px) { .allergen-grid { grid-template-columns: repeat(3, 1fr); } }
+        .allergen-card { background: #FFF8E7; padding: 10px; border-radius: 8px; border-left: 3px solid #C8102E; }
+        .allergen-card strong { color: #C8102E; display: block; margin-bottom: 2px; font-size: 0.75rem; }
+        .allergen-card p { font-size: 0.65rem; color: #555; margin: 0; }
+        .product-allergen-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        @media (min-width: 640px) { .product-allergen-grid { grid-template-columns: repeat(3, 1fr); } }
+        .product-allergen-card { background: white; border: 1px solid #e0e0e0; border-radius: 8px; padding: 10px; }
+        .product-allergen-card .name { font-weight: 600; font-size: 0.8rem; margin-bottom: 4px; }
+        .product-allergen-tags { display: flex; flex-wrap: wrap; gap: 3px; }
+        .product-allergen-tag { background: #ffebee; color: #C8102E; padding: 2px 5px; border-radius: 4px; font-size: 0.6rem; font-weight: 500; }
+        .category-header { background: #C8102E; color: white; padding: 8px 12px; border-radius: 6px; margin: 12px 0 8px 0; font-weight: 600; font-size: 0.8rem; grid-column: 1 / -1; }
+        .section-divider { 
+            background: linear-gradient(135deg, #C8102E 0%, #9a1830 100%);
+            padding: 16px 20px;
+            margin: 0;
+        }
+        .choice-badge {
+            display: inline-block;
+            background: #FFD700;
+            color: #1a1a1a;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body class="bg-fra-cream">
+    <!-- Header -->
+    <header class="h-[30vh] md:h-[35vh] border-b-2 border-solid border-black bg-cover bg-center bg-no-repeat flex flex-col justify-center items-center" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.5)), url('https://fradiavolopizzeria.com/img/head-menu2.jpg');">
+        <h1 class="font-bebas text-5xl md:text-7xl lg:text-8xl uppercase tracking-wide text-white text-center px-4" style="text-shadow: 4px 4px 8px rgba(0,0,0,0.6);">
+            <span class="header-title" data-it="cena in settimana" data-en="weeknight dinner" data-es="cena entre semana" data-fr="dîner en semaine">cena in settimana</span>
+        </h1>
+        <div class="mt-4 bg-fra-yellow px-6 py-2 rounded-full border-2 border-fra-black">
+            <span class="font-bebas text-4xl md:text-5xl text-fra-black">19€</span>
+        </div>
+        <p class="text-sm md:text-base mt-3 text-white text-center px-4" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+            <span class="header-desc" data-it="Pizza + Fritto + Bevanda + Tiramisù" data-en="Pizza + Fried Starter + Drink + Tiramisu" data-es="Pizza + Frito + Bebida + Tiramisú" data-fr="Pizza + Friture + Boisson + Tiramisu">Pizza + Fritto + Bevanda + Tiramisù</span>
+        </p>
+    </header>
+
+    <!-- Marquee Banner -->
+    <div class="bg-fra-cream border-b-2 border-black py-2 marquee-container">
+        <div class="marquee-content font-bebas text-xl md:text-2xl text-fra-black uppercase">
+            <span class="mx-6 marquee-text" data-it="Valido dal lunedì al giovedì • Non cumulabile con altre offerte attive" data-en="Valid Monday to Thursday • Cannot be combined with other active offers" data-es="Válido de lunes a jueves • No acumulable con otras ofertas activas" data-fr="Valable du lundi au jeudi • Non cumulable avec d'autres offres actives">Valido dal lunedì al giovedì • Non cumulabile con altre offerte attive</span>
+            <span class="mx-6">•</span>
+            <span class="mx-6 marquee-text" data-it="Valido dal lunedì al giovedì • Non cumulabile con altre offerte attive" data-en="Valid Monday to Thursday • Cannot be combined with other active offers" data-es="Válido de lunes a jueves • No acumulable con otras ofertas activas" data-fr="Valable du lundi au jeudi • Non cumulable avec d'autres offres actives">Valido dal lunedì al giovedì • Non cumulabile con altre offerte attive</span>
+            <span class="mx-6">•</span>
+        </div>
+    </div>
+
+    <!-- Language Selector -->
+    <div class="bg-fra-cream border-b-2 border-black py-3 px-4">
+        <div class="max-w-7xl mx-auto flex justify-center gap-2">
+            <button onclick="setLanguage('it')" class="lang-btn px-4 py-2 rounded-lg font-medium text-sm bg-fra-red text-white" data-lang="it">Italiano</button>
+            <button onclick="setLanguage('en')" class="lang-btn px-4 py-2 rounded-lg font-medium text-sm bg-white border border-gray-300 hover:bg-fra-yellow" data-lang="en">English</button>
+            <button onclick="setLanguage('es')" class="lang-btn px-4 py-2 rounded-lg font-medium text-sm bg-white border border-gray-300 hover:bg-fra-yellow" data-lang="es">Español</button>
+            <button onclick="setLanguage('fr')" class="lang-btn px-4 py-2 rounded-lg font-medium text-sm bg-white border border-gray-300 hover:bg-fra-yellow" data-lang="fr">Français</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- SEZIONE PIZZE -->
+        <div class="section-divider text-center py-6 md:py-8">
+            <span class="choice-badge choice-label text-sm md:text-base px-4 md:px-6 py-2" data-it="SCEGLI UNA PIZZA" data-en="CHOOSE A PIZZA" data-es="ELIGE UNA PIZZA" data-fr="CHOISIS UNE PIZZA">SCEGLI UNA PIZZA</span>
+            <h2 class="font-bebas text-4xl md:text-5xl lg:text-6xl text-white mt-3">
+                🍕 <span class="section-title" data-it="PIZZA" data-en="PIZZA" data-es="PIZZA" data-fr="PIZZA">PIZZA</span>
+            </h2>
+        </div>
+        <section class="px-4 py-6 bg-fra-cream max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Marinara -->
+                <div class="menu-item bg-white rounded-xl p-5 border-2 border-amber-200">
+                    <h3 class="font-bold text-lg text-gray-800">Marinara</h3>
+                    <p class="text-gray-600 text-sm mt-1 item-desc" data-it="Pomodoro La Concettina, aglio, origano, basilico" data-en="La Concettina Tomato, garlic, oregano, basil" data-es="Tomate La Concettina, ajo, orégano, albahaca" data-fr="Tomate La Concettina, ail, origan, basilic">Pomodoro La Concettina, aglio, origano, basilico</p>
+                </div>
+
+                <!-- Margherita -->
+                <div class="menu-item bg-white rounded-xl p-5 border-2 border-amber-200">
+                    <h3 class="font-bold text-lg text-gray-800">Margherita</h3>
+                    <p class="text-gray-600 text-sm mt-1 item-desc" data-it="Pomodoro La Concettina, Fiordilatte dei Monti Lattari, basilico" data-en="La Concettina Tomato, Fiordilatte from Monti Lattari, basil" data-es="Tomate La Concettina, fiordilatte de los Monti Lattari, albahaca" data-fr="Tomate La Concettina, fiordilatte des Monti Lattari, basilic">Pomodoro La Concettina, Fiordilatte dei Monti Lattari, basilico</p>
+                </div>
+
+                <!-- Bufala -->
+                <div class="menu-item bg-white rounded-xl p-5 border-2 border-amber-200">
+                    <h3 class="font-bold text-lg text-gray-800">Bufala</h3>
+                    <p class="text-gray-600 text-sm mt-1 item-desc" data-it="Pomodoro La Concettina, Mozzarella di latte di bufala La Cilentana, pepe, basilico, olio EVO" data-en="La Concettina Tomato, La Cilentana Buffalo Mozzarella, pepper, basil, EVO oil" data-es="Tomate La Concettina, mozzarella de búfala La Cilentana, pimienta, albahaca, aceite EVO" data-fr="Tomate La Concettina, mozzarella de bufflonne La Cilentana, poivre, basilic, huile EVO">Pomodoro La Concettina, Mozzarella di latte di bufala La Cilentana, pepe, basilico, olio EVO</p>
+                </div>
+
+                <!-- Margherita più -->
+                <div class="menu-item bg-white rounded-xl p-5 border-2 border-amber-200">
+                    <h3 class="font-bold text-lg text-gray-800">Margherita più</h3>
+                    <p class="text-gray-600 text-sm mt-1 item-desc" data-it="Pomodoro La Concettina, Fiordilatte dei Monti Lattari, Parmigiano Reggiano DOP, basilico" data-en="La Concettina Tomato, Fiordilatte from Monti Lattari, Parmigiano Reggiano DOP, basil" data-es="Tomate La Concettina, fiordilatte de los Monti Lattari, Parmigiano Reggiano DOP, albahaca" data-fr="Tomate La Concettina, fiordilatte des Monti Lattari, Parmigiano Reggiano DOP, basilic">Pomodoro La Concettina, Fiordilatte dei Monti Lattari, Parmigiano Reggiano DOP, basilico</p>
+                </div>
+
+                <!-- Napoli -->
+                <div class="menu-item bg-white rounded-xl p-5 border-2 border-amber-200">
+                    <h3 class="font-bold text-lg text-gray-800">Napoli</h3>
+                    <p class="text-gray-600 text-sm mt-1 item-desc" data-it="Pomodoro La Concettina, Fiordilatte dei Monti Lattari, Alici Armatore Cetara, basilico" data-en="La Concettina Tomato, Fiordilatte from Monti Lattari, Armatore Cetara Anchovies, basil" data-es="Tomate La Concettina, fiordilatte de los Monti Lattari, anchoas Armatore Cetara, albahaca" data-fr="Tomate La Concettina, fiordilatte des Monti Lattari, anchois Armatore Cetara, basilic">Pomodoro La Concettina, Fiordilatte dei Monti Lattari, Alici Armatore Cetara, basilico</p>
+                </div>
+
+                <!-- Salsiccia e friarielli -->
+                <div class="menu-item bg-white rounded-xl p-5 border-2 border-green-200">
+                    <h3 class="font-bold text-lg text-gray-800">Salsiccia e friarielli</h3>
+                    <p class="text-gray-600 text-sm mt-1 item-desc" data-it="Fiordilatte dei Monti Lattari, salsiccia fresca, friarielli, basilico" data-en="Fiordilatte from Monti Lattari, fresh sausage, broccoli rabe, basil" data-es="Fiordilatte de los Monti Lattari, salchicha fresca, friarielli, albahaca" data-fr="Fiordilatte des Monti Lattari, saucisse fraîche, friarielli, basilic">Fiordilatte dei Monti Lattari, salsiccia fresca, friarielli, basilico</p>
+                </div>
+
+                <!-- Fradiavolo -->
+                <div class="menu-item bg-white rounded-xl p-5 border-2 border-red-300">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h3 class="font-bold text-lg text-gray-800">Fradiavolo</h3>
+                        <span class="text-xs bg-fra-red text-white px-2 py-0.5 rounded-full">🌶️ Signature</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mt-1 item-desc" data-it="Pomodoro La Concettina, Fiordilatte dei Monti Lattari, spianata piccante Raspini ricetta &quot;Fradiavolo&quot;, Parmigiano Reggiano DOP, basilico" data-en="La Concettina Tomato, Fiordilatte from Monti Lattari, Raspini spicy spianata &quot;Fradiavolo&quot; recipe, Parmigiano Reggiano DOP, basil" data-es="Tomate La Concettina, fiordilatte de los Monti Lattari, spianata picante Raspini receta &quot;Fradiavolo&quot;, Parmigiano Reggiano DOP, albahaca" data-fr="Tomate La Concettina, fiordilatte des Monti Lattari, spianata piquante Raspini recette &quot;Fradiavolo&quot;, Parmigiano Reggiano DOP, basilic">Pomodoro La Concettina, Fiordilatte dei Monti Lattari, spianata piccante Raspini ricetta "Fradiavolo", Parmigiano Reggiano DOP, basilico</p>
+                </div>
+
+                <!-- Gorgo 'n' Roll -->
+                <div class="menu-item bg-white rounded-xl p-5 border-2 border-purple-200">
+                    <h3 class="font-bold text-lg text-gray-800">Gorgo 'n' Roll</h3>
+                    <p class="text-gray-600 text-sm mt-1 item-desc" data-it="Fiordilatte dei Monti Lattari, salsiccia, gorgonzola DOP, basilico" data-en="Fiordilatte from Monti Lattari, sausage, Gorgonzola DOP, basil" data-es="Fiordilatte de los Monti Lattari, salchicha, Gorgonzola DOP, albahaca" data-fr="Fiordilatte des Monti Lattari, saucisse, Gorgonzola DOP, basilic">Fiordilatte dei Monti Lattari, salsiccia, gorgonzola DOP, basilico</p>
+                </div>
+
+                <!-- Margherita doppia mozzarella -->
+                <div class="menu-item bg-white rounded-xl p-5 border-2 border-amber-200">
+                    <h3 class="font-bold text-lg text-gray-800">Margherita doppia mozzarella</h3>
+                    <p class="text-gray-600 text-sm mt-1 item-desc" data-it="Pomodoro La Concettina, doppio Fiordilatte dei Monti Lattari, basilico" data-en="La Concettina Tomato, double Fiordilatte from Monti Lattari, basil" data-es="Tomate La Concettina, doble fiordilatte de los Monti Lattari, albahaca" data-fr="Tomate La Concettina, double fiordilatte des Monti Lattari, basilic">Pomodoro La Concettina, doppio Fiordilatte dei Monti Lattari, basilico</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEZIONE PASTA (alternativa) -->
+        <div class="section-divider text-center py-6 md:py-8">
+            <span class="choice-badge choice-label text-sm md:text-base px-4 md:px-6 py-2" data-it="OPPURE SCEGLI UNA PASTA" data-en="OR CHOOSE A PASTA" data-es="O ELIGE UNA PASTA" data-fr="OU CHOISIS DES PÂTES">OPPURE SCEGLI UNA PASTA</span>
+            <h2 class="font-bebas text-4xl md:text-5xl lg:text-6xl text-white mt-3">
+                🍝 <span class="section-title" data-it="PASTA" data-en="PASTA" data-es="PASTA" data-fr="PÂTES">PASTA</span>
+            </h2>
+        </div>
+        <section class="px-4 py-6 bg-fra-cream max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto">
+                <!-- Dolcevita -->
+                <div class="menu-item bg-white rounded-xl p-5 border-2 border-amber-200">
+                    <h3 class="font-bold text-lg text-gray-800">Dolcevita</h3>
+                    <p class="text-gray-600 text-sm mt-1 item-desc" data-it="Mezze maniche, pomodoro, stracciatella, pesto di Prà" data-en="Mezze maniche, tomato, stracciatella, Prà pesto" data-es="Mezze maniche, tomate, stracciatella, pesto de Prà" data-fr="Mezze maniche, tomate, stracciatella, pesto de Prà">Mezze maniche, pomodoro, stracciatella, pesto di Prà</p>
+                </div>
+
+                <!-- Cacio e pepe -->
+                <div class="menu-item bg-white rounded-xl p-5 border-2 border-amber-200">
+                    <h3 class="font-bold text-lg text-gray-800">Cacio e pepe</h3>
+                    <p class="text-gray-600 text-sm mt-1 item-desc" data-it="Tonnarelli, pecorino romano, pepe nero" data-en="Tonnarelli, pecorino romano, black pepper" data-es="Tonnarelli, pecorino romano, pimienta negra" data-fr="Tonnarelli, pecorino romano, poivre noir">Tonnarelli, pecorino romano, pepe nero</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEZIONE FRITTI -->
+        <div class="section-divider text-center py-6 md:py-8">
+            <span class="choice-badge choice-label text-sm md:text-base px-4 md:px-6 py-2" data-it="SCEGLI UN FRITTO" data-en="CHOOSE A FRIED STARTER" data-es="ELIGE UN FRITO" data-fr="CHOISIS UNE FRITURE">SCEGLI UN FRITTO</span>
+            <h2 class="font-bebas text-4xl md:text-5xl lg:text-6xl text-white mt-3">
+                🍟 <span class="section-title" data-it="FRITTO" data-en="FRIED STARTER" data-es="FRITO" data-fr="FRITURE">FRITTO</span>
+            </h2>
+        </div>
+        <section class="px-4 py-6 bg-fra-cream max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Patatine fritte -->
+                <div class="menu-item bg-white rounded-xl p-5 border-2 border-amber-200">
+                    <h3 class="font-bold text-lg text-gray-800 fritto-name" data-it="Patatine fritte" data-en="French fries" data-es="Patatas fritas" data-fr="Frites">Patatine fritte</h3>
+                    <p class="text-gray-600 text-sm mt-1 item-desc" data-it="Croccanti patatine dorate" data-en="Crispy golden fries" data-es="Crujientes patatas doradas" data-fr="Frites dorées croustillantes">Croccanti patatine dorate</p>
+                </div>
+
+                <!-- Crocchetta di patate -->
+                <div class="menu-item bg-white rounded-xl p-5 border-2 border-amber-200">
+                    <h3 class="font-bold text-lg text-gray-800 fritto-name" data-it="Crocchetta di patate" data-en="Potato croquette" data-es="Croqueta de patata" data-fr="Croquette de pommes de terre">Crocchetta di patate</h3>
+                    <p class="text-gray-600 text-sm mt-1 item-desc" data-it="Croccante crocchetta di patate dorata" data-en="Crispy golden potato croquette" data-es="Crujiente croqueta de patata dorada" data-fr="Croquette de pommes de terre dorée et croustillante">Croccante crocchetta di patate dorata</p>
+                </div>
+
+                <!-- Supplì al telefono -->
+                <div class="menu-item bg-white rounded-xl p-5 border-2 border-amber-200">
+                    <h3 class="font-bold text-lg text-gray-800">Supplì al telefono</h3>
+                    <p class="text-gray-600 text-sm mt-1 item-desc" data-it="Classico supplì romano con mozzarella filante" data-en="Classic Roman rice ball with stretchy mozzarella" data-es="Clásico supplì romano con mozzarella hilada" data-fr="Supplì romain classique à la mozzarella filante">Classico supplì romano con mozzarella filante</p>
+                </div>
+
+                <!-- Supplì cacio e pepe -->
+                <div class="menu-item bg-white rounded-xl p-5 border-2 border-amber-200">
+                    <h3 class="font-bold text-lg text-gray-800">Supplì cacio e pepe</h3>
+                    <p class="text-gray-600 text-sm mt-1 item-desc" data-it="Supplì con pecorino romano e pepe nero" data-en="Rice ball with pecorino romano and black pepper" data-es="Supplì con pecorino romano y pimienta negra" data-fr="Supplì au pecorino romano et poivre noir">Supplì con pecorino romano e pepe nero</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEZIONE BEVANDE -->
+        <div class="section-divider text-center py-6 md:py-8">
+            <span class="choice-badge choice-label text-sm md:text-base px-4 md:px-6 py-2" data-it="SCEGLI UNA BEVANDA" data-en="CHOOSE A DRINK" data-es="ELIGE UNA BEBIDA" data-fr="CHOISIS UNE BOISSON">SCEGLI UNA BEVANDA</span>
+            <h2 class="font-bebas text-4xl md:text-5xl lg:text-6xl text-white mt-3">
+                🥤 <span class="section-title" data-it="BEVANDA" data-en="DRINK" data-es="BEBIDA" data-fr="BOISSON">BEVANDA</span>
+            </h2>
+        </div>
+        <section class="px-4 py-6 bg-fra-cream max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto">
+                <!-- Bibita analcolica -->
+                <div class="menu-item bg-white rounded-xl p-5 border-2 border-blue-200">
+                    <h3 class="font-bold text-lg text-gray-800 bevanda-name" data-it="Bibita analcolica" data-en="Soft drink" data-es="Refresco" data-fr="Boisson sans alcool">Bibita analcolica</h3>
+                    <p class="text-gray-600 text-sm mt-1 item-desc" data-it="Coca-Cola, Fanta, Sprite o acqua" data-en="Coca-Cola, Fanta, Sprite or water" data-es="Coca-Cola, Fanta, Sprite o agua" data-fr="Coca-Cola, Fanta, Sprite ou eau">Coca-Cola, Fanta, Sprite o acqua</p>
+                </div>
+
+                <!-- Birra piccola -->
+                <div class="menu-item bg-white rounded-xl p-5 border-2 border-amber-300">
+                    <h3 class="font-bold text-lg text-gray-800 bevanda-name" data-it="Birra piccola" data-en="Small beer" data-es="Cerveza pequeña" data-fr="Petite bière">Birra piccola</h3>
+                    <p class="text-gray-600 text-sm mt-1 item-desc" data-it="Birra alla spina 0,2L" data-en="Draft beer 0.2L" data-es="Cerveza de barril 0,2L" data-fr="Bière pression 0,2L">Birra alla spina 0,2L</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEZIONE DOLCE INCLUSO -->
+        <div class="section-divider text-center py-6 md:py-8">
+            <span class="choice-badge text-sm md:text-base px-4 md:px-6 py-2" style="background: #4CAF50; color: white;">
+                <span class="included-label" data-it="INCLUSO" data-en="INCLUDED" data-es="INCLUIDO" data-fr="INCLUS">INCLUSO</span> ✓
+            </span>
+            <h2 class="font-bebas text-4xl md:text-5xl lg:text-6xl text-white mt-3">
+                🍰 <span class="section-title" data-it="DOLCE" data-en="DESSERT" data-es="POSTRE" data-fr="DESSERT">DOLCE</span>
+            </h2>
+        </div>
+        <section class="px-4 py-6 bg-fra-cream max-w-7xl mx-auto">
+            <div class="max-w-md mx-auto">
+                <div class="menu-item bg-white rounded-xl p-6 border-2 border-amber-300 text-center">
+                    <div class="text-4xl mb-2">🍰</div>
+                    <h3 class="font-bold text-xl text-gray-800">Tiramisù</h3>
+                    <p class="text-gray-600 text-sm mt-2 item-desc" data-it="Il classico dolce italiano con mascarpone, savoiardi e caffè" data-en="The classic Italian dessert with mascarpone, ladyfingers and coffee" data-es="El clásico postre italiano con mascarpone, bizcochos y café" data-fr="Le dessert italien classique avec mascarpone, biscuits et café">Il classico dolce italiano con mascarpone, savoiardi e caffè</p>
+                    <div class="mt-3 inline-block bg-green-100 text-green-700 px-4 py-1 rounded-full text-sm font-semibold included-text" data-it="Sempre incluso nel menu" data-en="Always included in the menu" data-es="Siempre incluido en el menú" data-fr="Toujours inclus dans le menu">
+                        Sempre incluso nel menu
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Allergen CTA Section -->
+    <section class="bg-white px-6 md:px-10 py-8 text-center border-y-2 border-black">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-3xl mb-3">⚠️</div>
+            <h2 class="font-bebas text-2xl md:text-3xl text-fra-black mb-3">
+                <span class="allergen-title" data-it="Informazioni sugli Allergeni" data-en="Allergen Information" data-es="Información sobre Alérgenos" data-fr="Informations sur les Allergènes">Informazioni sugli Allergeni</span>
+            </h2>
+            <p class="text-gray-600 text-sm mb-4 allergen-desc" data-it="Per informazioni dettagliate su allergeni e intolleranze alimentari, consulta il nostro libretto degli allergeni o chiedi al nostro personale." data-en="For detailed information on allergens and food intolerances, please check our allergen booklet or ask our staff." data-es="Para información detallada sobre alérgenos e intolerancias alimentarias, consulta nuestro libro de alérgenos o pregunta al personal." data-fr="Pour des informations détaillées sur les allergènes et intolérances alimentaires, consultez notre livret des allergènes ou demandez à notre personnel.">Per informazioni dettagliate su allergeni e intolleranze alimentari, consulta il nostro libretto degli allergeni o chiedi al nostro personale.</p>
+            <button onclick="openAllergenModal()" class="inline-block bg-fra-red hover:bg-red-700 text-white font-semibold px-8 py-3 rounded-lg transition-colors duration-200 uppercase tracking-wide text-sm cursor-pointer border-none">
+                <span class="allergen-btn" data-it="Consulta il Libretto Allergeni" data-en="View Allergen Booklet" data-es="Consultar Libro de Alérgenos" data-fr="Consulter le Livret Allergènes">Consulta il Libretto Allergeni</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Marquee Banner Bottom -->
+    <div class="bg-fra-cream border-b-2 border-black py-3 marquee-container">
+        <div class="marquee-content font-bebas text-4xl md:text-6xl text-fra-black uppercase">
+            <span class="mx-8">eat pizza make love</span>
+            <span class="mx-8">eat pizza make love</span>
+            <span class="mx-8">eat pizza make love</span>
+            <span class="mx-8">eat pizza make love</span>
+            <span class="mx-8">eat pizza make love</span>
+            <span class="mx-8">eat pizza make love</span>
+        </div>
+    </div>
+
+    <!-- Allergen Modal -->
+    <div id="allergenModal" class="modal-overlay" onclick="closeAllergenModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <button class="modal-close" onclick="closeAllergenModal()">&times;</button>
+                <h2 class="font-bebas text-2xl mb-1 modal-title" data-it="Libretto degli Allergeni" data-en="Allergen Booklet" data-es="Libro de Alérgenos" data-fr="Livret des Allergènes">Libretto degli Allergeni</h2>
+                <div class="text-lg font-bold">FRADIAVOLO</div>
+                <div class="text-xs opacity-80 mt-1">Menu Cena</div>
+            </div>
+            <div class="modal-body">
+                <!-- 14 Allergeni -->
+                <div class="allergen-section">
+                    <h3 class="modal-section-title" data-it="I 14 Allergeni Alimentari" data-en="The 14 Food Allergens" data-es="Los 14 Alérgenos Alimentarios" data-fr="Les 14 Allergènes Alimentaires">I 14 Allergeni Alimentari</h3>
+                    <div class="allergen-grid">
+                        <div class="allergen-card"><strong class="modal-allergen-name" data-it="GLUTINE" data-en="GLUTEN" data-es="GLUTEN" data-fr="GLUTEN">GLUTINE</strong><p class="modal-allergen-desc" data-it="Cereali, grano, segale, orzo, avena, farro" data-en="Cereals, wheat, rye, barley, oats, spelt" data-es="Cereales, trigo, centeno, cebada, avena, espelta" data-fr="Céréales, blé, seigle, orge, avoine, épeautre">Cereali, grano, segale, orzo, avena, farro</p></div>
+                        <div class="allergen-card"><strong class="modal-allergen-name" data-it="CROSTACEI" data-en="CRUSTACEANS" data-es="CRUSTÁCEOS" data-fr="CRUSTACÉS">CROSTACEI</strong><p class="modal-allergen-desc" data-it="Gamberi, scampi, granchi" data-en="Shrimp, prawns, crabs" data-es="Gambas, langostinos, cangrejos" data-fr="Crevettes, langoustines, crabes">Gamberi, scampi, granchi</p></div>
+                        <div class="allergen-card"><strong class="modal-allergen-name" data-it="UOVA" data-en="EGGS" data-es="HUEVOS" data-fr="OEUFS">UOVA</strong><p class="modal-allergen-desc" data-it="Uova e derivati" data-en="Eggs and derivatives" data-es="Huevos y derivados" data-fr="Oeufs et dérivés">Uova e derivati</p></div>
+                        <div class="allergen-card"><strong class="modal-allergen-name" data-it="PESCE" data-en="FISH" data-es="PESCADO" data-fr="POISSON">PESCE</strong><p class="modal-allergen-desc" data-it="Prodotti con pesce" data-en="Products with fish" data-es="Productos con pescado" data-fr="Produits avec poisson">Prodotti con pesce</p></div>
+                        <div class="allergen-card"><strong class="modal-allergen-name" data-it="ARACHIDI" data-en="PEANUTS" data-es="CACAHUETES" data-fr="ARACHIDES">ARACHIDI</strong><p class="modal-allergen-desc" data-it="Creme e condimenti" data-en="Creams and dressings" data-es="Cremas y condimentos" data-fr="Crèmes et assaisonnements">Creme e condimenti</p></div>
+                        <div class="allergen-card"><strong class="modal-allergen-name" data-it="SOIA" data-en="SOY" data-es="SOJA" data-fr="SOJA">SOIA</strong><p class="modal-allergen-desc" data-it="Latte di soia, tofu" data-en="Soy milk, tofu" data-es="Leche de soja, tofu" data-fr="Lait de soja, tofu">Latte di soia, tofu</p></div>
+                        <div class="allergen-card"><strong class="modal-allergen-name" data-it="LATTE" data-en="MILK" data-es="LECHE" data-fr="LAIT">LATTE</strong><p class="modal-allergen-desc" data-it="Yogurt, formaggi, gelato" data-en="Yogurt, cheese, ice cream" data-es="Yogur, quesos, helado" data-fr="Yaourt, fromages, glace">Yogurt, formaggi, gelato</p></div>
+                        <div class="allergen-card"><strong class="modal-allergen-name" data-it="FRUTTA A GUSCIO" data-en="TREE NUTS" data-es="FRUTOS SECOS" data-fr="FRUITS À COQUE">FRUTTA A GUSCIO</strong><p class="modal-allergen-desc" data-it="Mandorle, nocciole, noci, pistacchi" data-en="Almonds, hazelnuts, walnuts, pistachios" data-es="Almendras, avellanas, nueces, pistachos" data-fr="Amandes, noisettes, noix, pistaches">Mandorle, nocciole, noci, pistacchi</p></div>
+                        <div class="allergen-card"><strong class="modal-allergen-name" data-it="SEDANO" data-en="CELERY" data-es="APIO" data-fr="CÉLERI">SEDANO</strong><p class="modal-allergen-desc" data-it="In zuppe e salse" data-en="In soups and sauces" data-es="En sopas y salsas" data-fr="Dans soupes et sauces">In zuppe e salse</p></div>
+                        <div class="allergen-card"><strong class="modal-allergen-name" data-it="SENAPE" data-en="MUSTARD" data-es="MOSTAZA" data-fr="MOUTARDE">SENAPE</strong><p class="modal-allergen-desc" data-it="Salse e condimenti" data-en="Sauces and dressings" data-es="Salsas y condimentos" data-fr="Sauces et assaisonnements">Salse e condimenti</p></div>
+                        <div class="allergen-card"><strong class="modal-allergen-name" data-it="SESAMO" data-en="SESAME" data-es="SÉSAMO" data-fr="SÉSAME">SESAMO</strong><p class="modal-allergen-desc" data-it="Semi per il pane" data-en="Seeds for bread" data-es="Semillas para pan" data-fr="Graines pour pain">Semi per il pane</p></div>
+                        <div class="allergen-card"><strong class="modal-allergen-name" data-it="SOLFITI" data-en="SULPHITES" data-es="SULFITOS" data-fr="SULFITES">SOLFITI</strong><p class="modal-allergen-desc" data-it="Conservanti in vino" data-en="Preservatives in wine" data-es="Conservantes en vino" data-fr="Conservateurs dans vin">Conservanti in vino</p></div>
+                        <div class="allergen-card"><strong class="modal-allergen-name" data-it="LUPINI" data-en="LUPIN" data-es="ALTRAMUCES" data-fr="LUPIN">LUPINI</strong><p class="modal-allergen-desc" data-it="In cibi vegan" data-en="In vegan foods" data-es="En alimentos veganos" data-fr="Dans aliments végans">In cibi vegan</p></div>
+                        <div class="allergen-card"><strong class="modal-allergen-name" data-it="MOLLUSCHI" data-en="MOLLUSCS" data-es="MOLUSCOS" data-fr="MOLLUSQUES">MOLLUSCHI</strong><p class="modal-allergen-desc" data-it="Cozze, vongole, calamari" data-en="Mussels, clams, squid" data-es="Mejillones, almejas, calamares" data-fr="Moules, palourdes, calamars">Cozze, vongole, calamari</p></div>
+                    </div>
+                </div>
+
+                <!-- Allergeni per Prodotto -->
+                <div class="allergen-section">
+                    <h3 class="modal-section-title" data-it="Allergeni per Prodotto" data-en="Allergens by Product" data-es="Alérgenos por Producto" data-fr="Allergènes par Produit">Allergeni per Prodotto</h3>
+                    <div class="product-allergen-grid">
+                        <!-- PIZZE -->
+                        <div class="category-header modal-cat-header" data-it="PIZZE" data-en="PIZZAS" data-es="PIZZAS" data-fr="PIZZAS">PIZZE</div>
+                        <div class="product-allergen-card"><div class="name">Marinara</div><div class="product-allergen-tags"><span class="product-allergen-tag" data-it="Glutine" data-en="Gluten" data-es="Gluten" data-fr="Gluten">Glutine</span></div></div>
+                        <div class="product-allergen-card"><div class="name">Margherita</div><div class="product-allergen-tags"><span class="product-allergen-tag" data-it="Glutine" data-en="Gluten" data-es="Gluten" data-fr="Gluten">Glutine</span><span class="product-allergen-tag" data-it="Latte" data-en="Milk" data-es="Leche" data-fr="Lait">Latte</span></div></div>
+                        <div class="product-allergen-card"><div class="name">Bufala</div><div class="product-allergen-tags"><span class="product-allergen-tag" data-it="Glutine" data-en="Gluten" data-es="Gluten" data-fr="Gluten">Glutine</span><span class="product-allergen-tag" data-it="Latte" data-en="Milk" data-es="Leche" data-fr="Lait">Latte</span></div></div>
+                        <div class="product-allergen-card"><div class="name">Margherita più</div><div class="product-allergen-tags"><span class="product-allergen-tag" data-it="Glutine" data-en="Gluten" data-es="Gluten" data-fr="Gluten">Glutine</span><span class="product-allergen-tag" data-it="Latte" data-en="Milk" data-es="Leche" data-fr="Lait">Latte</span></div></div>
+                        <div class="product-allergen-card"><div class="name">Napoli</div><div class="product-allergen-tags"><span class="product-allergen-tag" data-it="Glutine" data-en="Gluten" data-es="Gluten" data-fr="Gluten">Glutine</span><span class="product-allergen-tag" data-it="Latte" data-en="Milk" data-es="Leche" data-fr="Lait">Latte</span><span class="product-allergen-tag" data-it="Pesce" data-en="Fish" data-es="Pescado" data-fr="Poisson">Pesce</span></div></div>
+                        <div class="product-allergen-card"><div class="name">Salsiccia e friarielli</div><div class="product-allergen-tags"><span class="product-allergen-tag" data-it="Glutine" data-en="Gluten" data-es="Gluten" data-fr="Gluten">Glutine</span><span class="product-allergen-tag" data-it="Latte" data-en="Milk" data-es="Leche" data-fr="Lait">Latte</span></div></div>
+                        <div class="product-allergen-card"><div class="name">Fradiavolo</div><div class="product-allergen-tags"><span class="product-allergen-tag" data-it="Glutine" data-en="Gluten" data-es="Gluten" data-fr="Gluten">Glutine</span><span class="product-allergen-tag" data-it="Latte" data-en="Milk" data-es="Leche" data-fr="Lait">Latte</span></div></div>
+                        <div class="product-allergen-card"><div class="name">Gorgo 'n' Roll</div><div class="product-allergen-tags"><span class="product-allergen-tag" data-it="Glutine" data-en="Gluten" data-es="Gluten" data-fr="Gluten">Glutine</span><span class="product-allergen-tag" data-it="Latte" data-en="Milk" data-es="Leche" data-fr="Lait">Latte</span></div></div>
+                        <div class="product-allergen-card"><div class="name">Margherita doppia mozz.</div><div class="product-allergen-tags"><span class="product-allergen-tag" data-it="Glutine" data-en="Gluten" data-es="Gluten" data-fr="Gluten">Glutine</span><span class="product-allergen-tag" data-it="Latte" data-en="Milk" data-es="Leche" data-fr="Lait">Latte</span></div></div>
+
+                        <!-- FRITTI -->
+                        <div class="category-header modal-cat-header" data-it="PASTA" data-en="PASTA" data-es="PASTA" data-fr="PÂTES">PASTA</div>
+                        <div class="product-allergen-card"><div class="name">Dolcevita</div><div class="product-allergen-tags"><span class="product-allergen-tag" data-it="Glutine" data-en="Gluten" data-es="Gluten" data-fr="Gluten">Glutine</span><span class="product-allergen-tag" data-it="Latte" data-en="Milk" data-es="Leche" data-fr="Lait">Latte</span></div></div>
+                        <div class="product-allergen-card"><div class="name">Cacio e pepe</div><div class="product-allergen-tags"><span class="product-allergen-tag" data-it="Glutine" data-en="Gluten" data-es="Gluten" data-fr="Gluten">Glutine</span><span class="product-allergen-tag" data-it="Latte" data-en="Milk" data-es="Leche" data-fr="Lait">Latte</span><span class="product-allergen-tag" data-it="Uova" data-en="Eggs" data-es="Huevos" data-fr="Oeufs">Uova</span></div></div>
+
+                        <!-- FRITTI -->
+                        <div class="category-header modal-cat-header" data-it="FRITTI" data-en="FRIED" data-es="FRITOS" data-fr="FRITURES">FRITTI</div>
+                        <div class="product-allergen-card"><div class="name">Patatine fritte</div><div class="product-allergen-tags"><span class="product-allergen-tag" data-it="Glutine" data-en="Gluten" data-es="Gluten" data-fr="Gluten">Glutine</span></div></div>
+                        <div class="product-allergen-card"><div class="name">Crocchetta di patate</div><div class="product-allergen-tags"><span class="product-allergen-tag" data-it="Glutine" data-en="Gluten" data-es="Gluten" data-fr="Gluten">Glutine</span><span class="product-allergen-tag" data-it="Uova" data-en="Eggs" data-es="Huevos" data-fr="Oeufs">Uova</span></div></div>
+                        <div class="product-allergen-card"><div class="name">Supplì al telefono</div><div class="product-allergen-tags"><span class="product-allergen-tag" data-it="Glutine" data-en="Gluten" data-es="Gluten" data-fr="Gluten">Glutine</span><span class="product-allergen-tag" data-it="Latte" data-en="Milk" data-es="Leche" data-fr="Lait">Latte</span><span class="product-allergen-tag" data-it="Uova" data-en="Eggs" data-es="Huevos" data-fr="Oeufs">Uova</span></div></div>
+                        <div class="product-allergen-card"><div class="name">Supplì cacio e pepe</div><div class="product-allergen-tags"><span class="product-allergen-tag" data-it="Glutine" data-en="Gluten" data-es="Gluten" data-fr="Gluten">Glutine</span><span class="product-allergen-tag" data-it="Latte" data-en="Milk" data-es="Leche" data-fr="Lait">Latte</span><span class="product-allergen-tag" data-it="Uova" data-en="Eggs" data-es="Huevos" data-fr="Oeufs">Uova</span></div></div>
+
+                        <!-- DOLCE -->
+                        <div class="category-header modal-cat-header" data-it="DOLCE" data-en="DESSERT" data-es="POSTRE" data-fr="DESSERT">DOLCE</div>
+                        <div class="product-allergen-card"><div class="name">Tiramisù</div><div class="product-allergen-tags"><span class="product-allergen-tag" data-it="Glutine" data-en="Gluten" data-es="Gluten" data-fr="Gluten">Glutine</span><span class="product-allergen-tag" data-it="Latte" data-en="Milk" data-es="Leche" data-fr="Lait">Latte</span><span class="product-allergen-tag" data-it="Uova" data-en="Eggs" data-es="Huevos" data-fr="Oeufs">Uova</span></div></div>
+                    </div>
+                </div>
+
+                <!-- Footer Modal -->
+                <div class="text-center text-xs text-gray-600 mt-4 pt-3 border-t border-gray-200">
+                    <strong>FRADIAVOLO</strong> - FRAGESA S.R.L.<br>
+                    <span class="modal-footer-text" data-it="Si invitano i clienti a segnalare al personale qualsiasi intolleranza o allergia." data-en="Customers are invited to inform staff of any intolerance or allergy." data-es="Se invita a los clientes a informar al personal de cualquier intolerancia o alergia." data-fr="Les clients sont invités à signaler au personnel toute intolérance ou allergie.">Si invitano i clienti a segnalare al personale qualsiasi intolleranza o allergia.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = 'it';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+
+            // Update language buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('bg-fra-red', 'text-white');
+                btn.classList.add('bg-white', 'border', 'border-gray-300');
+                if (btn.dataset.lang === lang) {
+                    btn.classList.remove('bg-white', 'border', 'border-gray-300');
+                    btn.classList.add('bg-fra-red', 'text-white');
+                }
+            });
+
+            // Update all translatable elements
+            const translatableClasses = [
+                'header-title', 'header-desc', 'choice-label', 'included-label',
+                'section-title', 'item-desc', 'fritto-name', 'bevanda-name',
+                'allergen-title', 'allergen-desc', 'allergen-btn', 'included-text',
+                'modal-title', 'modal-section-title', 'modal-allergen-name', 
+                'modal-allergen-desc', 'modal-cat-header', 'modal-footer-text',
+                'marquee-text'
+            ];
+
+            translatableClasses.forEach(className => {
+                document.querySelectorAll('.' + className).forEach(el => {
+                    if (el.dataset[lang]) el.textContent = el.dataset[lang];
+                });
+            });
+
+            // Update allergen tags
+            document.querySelectorAll('.product-allergen-tag').forEach(el => {
+                if (el.dataset[lang]) el.textContent = el.dataset[lang];
+            });
+        }
+
+        function openAllergenModal() {
+            document.getElementById('allergenModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAllergenModal(event) {
+            if (event && event.target !== event.currentTarget) return;
+            document.getElementById('allergenModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal with ESC key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeAllergenModal();
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            setLanguage('it');
+        });
+    </script>
+</body>
+</html>
